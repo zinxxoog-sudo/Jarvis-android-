@@ -35,6 +35,15 @@ jobs:
           echo "dir=$PROJECT_DIR" >> "$GITHUB_OUTPUT"
           echo "Gradle project: $PROJECT_DIR"
 
+      - name: Apply Kotlin Compose compiler plugin
+        working-directory: buildkit
+        run: |
+          APP_GRADLE="app/build.gradle.kts"
+          if ! grep -q 'org.jetbrains.kotlin.plugin.compose' "$APP_GRADLE"; then
+            sed -i '/^plugins[[:space:]]*{/a\\    id("org.jetbrains.kotlin.plugin.compose") version "2.0.21"' "$APP_GRADLE"
+          fi
+          echo "Compose compiler plugin configured."
+
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
